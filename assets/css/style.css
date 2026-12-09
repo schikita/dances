@@ -125,6 +125,7 @@ a { color: var(--wine); }
 .hero-media {
   position: absolute;
   inset: 0;
+  overflow: hidden;
 }
 .hero-media img {
   width: 100%;
@@ -190,27 +191,46 @@ a { color: var(--wine); }
   margin: 0;
   color: var(--cream);
   background-color: #140e0c;
+  overflow: hidden;
+}
+.lead::before,
+.chapter::before,
+.game-section::before,
+.projects::before {
+  content: "";
+  position: absolute;
+  inset: -40px;
+  z-index: 0;
+  background-image: var(--bg);
   background-repeat: no-repeat;
   background-size: cover;
   background-position: center center;
-  background-attachment: fixed;
+  filter: blur(18px);
+  transform: scale(1.08);
+}
+.lead::after,
+.chapter::after,
+.game-section::after,
+.projects::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--scrim);
 }
 .lead {
+  --bg: url("../img/photo/38.jpg");
+  --scrim: linear-gradient(100deg, rgba(12, 8, 10, 0.78) 0%, rgba(12, 8, 10, 0.58) 46%, rgba(12, 8, 10, 0.42) 100%);
   padding: 84px 0 56px;
-  background-image:
-    linear-gradient(100deg, rgba(12, 8, 10, 0.78) 0%, rgba(12, 8, 10, 0.58) 46%, rgba(12, 8, 10, 0.42) 100%),
-    url("../img/photo/38.jpg");
 }
 .chapter { padding: 56px 0 64px; }
 #mechta {
-  background-image:
-    linear-gradient(180deg, rgba(12, 8, 10, 0.62), rgba(12, 8, 10, 0.68)),
-    url("../img/photo/10.jpg");
+  --bg: url("../img/photo/10.jpg");
+  --scrim: linear-gradient(180deg, rgba(12, 8, 10, 0.62), rgba(12, 8, 10, 0.68));
 }
 #korolevy {
-  background-image:
-    linear-gradient(180deg, rgba(12, 8, 10, 0.62), rgba(12, 8, 10, 0.68)),
-    url("../img/photo/30.jpg");
+  --bg: url("../img/photo/30.jpg");
+  --scrim: linear-gradient(180deg, rgba(12, 8, 10, 0.62), rgba(12, 8, 10, 0.68));
 }
 .lead .kicker,
 .lead .deck,
@@ -221,13 +241,27 @@ a { color: var(--wine); }
   text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65), 0 8px 28px rgba(0, 0, 0, 0.45);
 }
 .lead > *,
+.chapter > *,
+.game-section > *,
+.projects > * {
+  position: relative;
+  z-index: 1;
+}
+.lead > *,
 .chapter > *:not(.bleed),
 .projects > * {
   width: min(1180px, calc(100% - 40px));
   margin-inline: auto;
 }
+.lead > .kicker,
+.lead > .deck {
+  width: min(1180px, calc(100% - 40px));
+  margin-left: max(20px, calc((100% - 1180px) / 2));
+  margin-right: 0;
+}
 .kicker {
-  margin: 0;
+  margin-top: 0;
+  margin-bottom: 0;
   font-family: var(--display);
   font-size: clamp(2.4rem, 5vw, 4.2rem);
   font-weight: 500;
@@ -235,8 +269,9 @@ a { color: var(--wine); }
   color: var(--gold-soft);
 }
 .deck {
-  margin: 18px 0 0;
-  max-width: 40rem;
+  margin-top: 18px;
+  margin-bottom: 0;
+  max-width: min(40rem, calc(100% - 40px));
   font-family: var(--display);
   font-style: italic;
   font-weight: 500;
@@ -297,8 +332,9 @@ a { color: var(--wine); }
   grid-template-columns: 1.4fr 1fr;
   gap: 14px;
   margin: 8px 0 32px;
+  align-items: start;
 }
-.mosaic .frame { transform: none; }
+.mosaic .frame { transform: none; height: auto; padding: 8px; }
 .mosaic .span2 { grid-column: 1 / -1; }
 .stack {
   display: grid;
@@ -470,10 +506,9 @@ a { color: var(--wine); }
 .signoff a { color: var(--gold-soft); }
 
 .game-section {
+  --bg: url("../img/photo/33.jpg");
+  --scrim: linear-gradient(180deg, rgba(12, 8, 10, 0.66), rgba(12, 8, 10, 0.72));
   padding: 72px 0 80px;
-  background-image:
-    linear-gradient(180deg, rgba(12, 8, 10, 0.66), rgba(12, 8, 10, 0.72)),
-    url("../img/photo/33.jpg");
 }
 .game-section > .game-head,
 .game-section > canvas,
@@ -548,10 +583,9 @@ a { color: var(--wine); }
 }
 
 .projects {
+  --bg: url("../img/photo/22.jpg");
+  --scrim: linear-gradient(180deg, rgba(12, 8, 10, 0.64), rgba(12, 8, 10, 0.72));
   padding: 72px 0 80px;
-  background-image:
-    linear-gradient(180deg, rgba(12, 8, 10, 0.64), rgba(12, 8, 10, 0.72)),
-    url("../img/photo/22.jpg");
 }
 .projects h2 {
   font-family: var(--display);
@@ -665,15 +699,7 @@ a { color: var(--wine); }
 .lb-next { right: 8px; top: 50%; }
 
 @media (max-width: 900px) {
-  .lead,
-  .chapter,
-  .game-section,
-  .projects { background-attachment: scroll; }
-  .lead {
-    background-image:
-      linear-gradient(180deg, rgba(12, 8, 10, 0.74), rgba(12, 8, 10, 0.8)),
-      url("../img/photo/38.jpg");
-  }
+  .lead { --scrim: linear-gradient(180deg, rgba(12, 8, 10, 0.74), rgba(12, 8, 10, 0.8)); }
   .nav-toggle { display: block; }
   .nav-links {
     position: absolute;
@@ -715,5 +741,4 @@ a { color: var(--wine); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .project-card img { transition: none; }
-  .lead, .chapter, .game-section, .projects { background-attachment: scroll; }
 }
