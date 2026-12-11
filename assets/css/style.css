@@ -25,7 +25,7 @@ body {
   color: var(--ink);
   background: var(--stage);
   font-family: var(--serif);
-  font-size: 1.125rem;
+  font-size: 1.2rem;
   line-height: 1.65;
 }
 img, video { max-width: 100%; display: block; }
@@ -282,7 +282,13 @@ a { color: var(--wine); }
 .prose p, .lead p {
   max-width: var(--measure);
 }
-.lead .opening { margin-top: 28px; font-size: 1.2rem; }
+.lead .opening {
+  margin-top: 28px;
+  font-size: 1.3rem;
+  max-width: min(1180px, calc(100% - 40px));
+  margin-left: max(20px, calc((100% - 1180px) / 2));
+  margin-right: 0;
+}
 
 .chapter h2 {
   margin: 36px 0 18px;
@@ -298,8 +304,8 @@ a { color: var(--wine); }
   border-left: 2px solid var(--gold);
   max-width: 46rem;
   font-family: var(--display);
-  font-size: clamp(1.35rem, 2.1vw, 1.85rem);
-  line-height: 1.32;
+  font-size: clamp(1.35rem, 1.8vw, 1.6rem);
+  line-height: 1.35;
   color: var(--cream);
 }
 .speech--strong { font-weight: 600; }
