@@ -362,28 +362,16 @@ a { color: var(--wine); }
   height: 100%;
   border: 0;
 }
-.map-open {
-  position: absolute;
-  inset: 0;
-  border: 0;
-  cursor: pointer;
-  background:
-    radial-gradient(circle at 50% 46%, rgba(255, 253, 249, 0.2), rgba(76, 18, 28, 0.28));
-  color: var(--wine-deep);
-  font-family: var(--sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.map-card.is-live .map-open { display: none; }
-.map-pin {
-  width: 18px;
-  height: 18px;
-  margin: 0 auto 10px;
-  border-radius: 50% 50% 50% 0;
-  background: var(--wine);
-  transform: rotate(-45deg);
+
+/* Скрыть рекламный блок на карте */
+.uaae59dd6 {
+  display: none;
+  width: inherit;
+  min-width: inherit;
+  max-width: inherit;
+  height: inherit;
+  min-height: inherit;
+  max-height: inherit;
 }
 
 .players {

@@ -41,12 +41,16 @@
     });
   }
 
-  var mapGuard = document.getElementById("mapGuard");
-  if (mapGuard) {
-    mapGuard.querySelector(".map-open").addEventListener("click", function () {
-      var frame = mapGuard.querySelector("iframe");
-      if (!frame.getAttribute("src")) frame.src = frame.dataset.src;
-      mapGuard.classList.add("is-live");
+  var mapFrame = document.querySelector(".map-card iframe");
+  if (mapFrame) {
+    mapFrame.addEventListener("load", function () {
+      // Рекламный баннер Яндекс.Карт находится внизу виджета и живёт внутри
+      // кросс-доменного iframe, поэтому достать его из родительской страницы нельзя.
+      // После отрисовки увеличиваем высоту iframe: его нижняя часть (с баннером)
+      // выходит за границы карточки и обрезается overflow: hidden у .map-card.
+      // Значение 64px подгоняется под высоту баннера.
+      mapFrame.style.top = "0";
+      mapFrame.style.height = "calc(100% + 64px)";
     });
   }
 
